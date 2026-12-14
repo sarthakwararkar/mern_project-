@@ -7,11 +7,14 @@ import { Badge } from './ui/badge'
 import AppliedJobTable from './AppliedJobTable'
 import UpdateProfileDialog from './UpdateProfileDialog'
 import { useSelector } from 'react-redux'
+import UseGetAppliedJobs from '@/hooks/UseGetAppliedJobs'
 
 const skills = ['Java', 'React', 'Node.js']
 const isResume = true
 
+
 const Profile = () => {
+  UseGetAppliedJobs() ;
     const [open , setOpen] = useState(false);
     const {user} = useSelector(store=>store.auth)
   return (

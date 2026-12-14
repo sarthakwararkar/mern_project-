@@ -11,15 +11,15 @@ import { useNavigate } from 'react-router-dom'
 const Home = () => {
   UseGetAllJobs();
 
-  const {user} = useSelector(store=>store.auth);
+  const { user } = useSelector(store => store.auth);
   const navigate = useNavigate();
 
-  useEffect(() =>{
-    if(user.role=='recruiter'){
+  useEffect(() => {
+    if (user?.role == 'recruiter') {
       navigate("/admin/companies");
     }
-  },[])
-  
+  }, [])
+
   return (
     <div>
       <Navbar></Navbar>

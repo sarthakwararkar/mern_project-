@@ -12,56 +12,66 @@ import Jobdescription from './components/Jobdescription'
 import Companies from './components/admin/companies'
 import CompanyCreate from './components/admin/CompanyCreate'
 import CompanySetup from './components/admin/CompanySetup'
-import AdminJobs  from './components/admin/AdminJobs'
+import AdminJobs from './components/admin/AdminJobs'
+import PostJob from './components/admin/PostJob'
+import Applicants from './components/admin/Applicants'
 
 
 
 
-const appRouter= createBrowserRouter([
+const appRouter = createBrowserRouter([
   {
-    path:'/',
-    element:<Home/>
+    path: '/',
+    element: <Home />
   },
   {
-    path:'/login',
-    element:<Login/>
+    path: '/login',
+    element: <Login />
   },
   {
-    path:'/signup',
-    element:<Signup/>
+    path: '/signup',
+    element: <Signup />
   },
   {
-    path:'/Jobs',
-    element:<Jobs/>
+    path: '/Jobs',
+    element: <Jobs />
   },
   {
-    path:'/description/:id',
-    element:<Jobdescription/>
+    path: '/description/:id',
+    element: <Jobdescription />
   },
   {
-    path:'/Browse',
-    element:<Browse/>
+    path: '/Browse',
+    element: <Browse />
   },
   {
-    path:"/profile",
-    element:<Profile/>
+    path: "/profile",
+    element: <Profile />
   },
   {
-    path:"/admin/companies",
-    element:<Companies/>
+    path: "/admin/companies",
+    element: <Companies />
   },
   {
-    path:"/admin/companies/Create",
-    element:<CompanyCreate/>
+    path: "/admin/companies/Create",
+    element: <CompanyCreate />
   },
   {
-    path:"/admin/companies/:id",
-    element:<CompanySetup/>
+    path: "/admin/companies/:id",
+    element: <CompanySetup />
   },
   {
-    path:"/admin/jobs",
-    element:<AdminJobs/>
+    path: "/admin/jobs",
+    element: <AdminJobs />
   },
+  {
+    path: "/admin/jobs/create",
+    element: <PostJob />
+  },
+  {
+   path:"/admin/jobs/:id/applicants",
+   element:<Applicants/>
+  }
 ])
 
 function App() {
@@ -69,7 +79,7 @@ function App() {
 
   return (
     <div>
-     <RouterProvider router ={appRouter} />
+      <RouterProvider router={appRouter} />
     </div>
   )
 }

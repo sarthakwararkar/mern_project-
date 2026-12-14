@@ -11,6 +11,7 @@ import { COMPANY_API_END_POINT } from '@/utils/constant'
 import { useDispatch } from 'react-redux'
 import { setCompanies, setsearchcompanybytext } from '@/redux/companySlice'
 import AdminJobsTable from './AdminJobsTable'
+import { setsearchJobBytext } from '@/redux/jobSlice'
 
 const AdminJobs = () => {
     const navigate = useNavigate()
@@ -47,10 +48,10 @@ const AdminJobs = () => {
                             <label className="relative block min-w-[240px]">
                                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                                 <Input
-                                    onChange={(e) => dispatch(setsearchcompanybytext(e.target.value))}
+                                    onChange={(e) => dispatch(setsearchJobBytext(e.target.value))}
                                     placeholder="Filter by name" className="pl-9" />
                             </label>
-                            <Button onClick={() => navigate('/admin/companies/Create')} className="gap-2">
+                            <Button onClick={() => navigate('/admin/jobs/create')} className="gap-2">
                                 <Plus className="h-4 w-4" />
                                 New jobs
                             </Button>

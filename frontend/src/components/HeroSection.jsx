@@ -1,7 +1,20 @@
-import React from 'react'
+import { setSearchedQuery } from '@/redux/jobSlice';
+import React, { useState } from 'react'
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 const HeroSection = () => {
+    const [query, setQuery] = useState("");
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    const searchJobHandler = () => {
+        dispatch(setSearchedQuery(query));
+        navigate("/browse")
+
+    }
     return (
+
         <div style={{
             minHeight: '80vh',
             display: 'flex',
@@ -61,6 +74,8 @@ const HeroSection = () => {
             }}>
                 <input
                     type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
                     placeholder="Find your dream jobs"
                     style={{
                         flex: 1,
@@ -71,7 +86,7 @@ const HeroSection = () => {
                         color: '#111827'
                     }}
                 />
-                <button style={{
+                <button onClick={() => searchJobHandler()} style={{
                     border: 'none',
                     backgroundColor: '#F83002',
                     color: '#ffffff',

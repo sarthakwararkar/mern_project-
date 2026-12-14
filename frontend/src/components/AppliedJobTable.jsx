@@ -1,8 +1,10 @@
 import React from 'react'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { Badge } from './ui/badge'
+import { useSelector } from 'react-redux'
 
 const AppliedJobTable = () => {
+    const {allAppliedJobs} = useSelector(store =>store.job) ;   
     return (
         <div className="overflow-x-auto rounded-3xl border border-border bg-white/80 p-2 shadow-sm ring-1 ring-black/5">
             <Table className="min-w-full">
@@ -16,12 +18,12 @@ const AppliedJobTable = () => {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {[1, 2, 3, 4].map((item, index) => (
-                        <TableRow key={index} className="hover:bg-muted/10">
-                            <TableCell>2026-07-25</TableCell>
-                            <TableCell>Frontend Developer</TableCell>
-                            <TableCell>TCS</TableCell>
-                            <TableCell><Badge>Selected</Badge></TableCell>
+                    {allAppliedJobs.length >= 0 && allAppliedJobs.map((item, index) => (
+                        <TableRow key={item._id} className="hover:bg-muted/10">
+                            <TableCell>{item.createdAt}</TableCell>
+                            <TableCell>{item.job.title}</TableCell>
+                            <TableCell>{item.job.company.name}</TableCell>
+                            <TableCell><Badge>{item.status}</Badge></TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

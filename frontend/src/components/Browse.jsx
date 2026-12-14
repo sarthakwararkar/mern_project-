@@ -1,25 +1,29 @@
 import React from 'react'
 import Navbar from './shared/Navbar'
 import Job from './Job'
+import { useSelector } from 'react-redux'
+import UseGetAllJobs from '@/hooks/UseGetAllJobs'
 
-const randomJobs =[1 , 2, 3 ]
+const randomJobs = [1, 2, 3]
 
 const Browse = () => {
-  return (
-    <div>
-        <Navbar/>
+    UseGetAllJobs();
+    const { allJobs } = useSelector(store => store.job);
+    return (
         <div>
-            <h1>search results  ({randomJobs.length})</h1>
-            {
-                randomJobs.map((item , index)=>{
-                    return (
-                        <Job/>
-                    )
-                })
-            }
+            <Navbar />
+            <div>
+                <h1>search results  ({allJobs.length})</h1>
+                {
+                    allJobs.map((item, index) => {
+                        return (
+                            <Job key={item._id} job={item} />
+                        )
+                    })
+                }
+            </div>
         </div>
-    </div>
-  )
+    )
 }
 
 export default Browse

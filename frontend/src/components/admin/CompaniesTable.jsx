@@ -59,6 +59,9 @@ const CompaniesTable = () => {
                                             <Edit2 className="h-4 w-4" />
                                             <span>Edit</span>
                                         </button>
+                                        <button onClick={() =>navigate(`/admin/jobs/${job._id}`)}>
+
+                                        </button>
                                     </PopoverContent>
                                 </Popover>
                             </TableCell>
