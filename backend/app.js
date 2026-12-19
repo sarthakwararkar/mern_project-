@@ -22,9 +22,17 @@ app.use(express.urlencoded({extended:true}));
 app.use(express.json());
 app.use(cookieParser());
 
-const corsOptions ={
-    origin: (origin, callback) => callback(null, !origin || ['http://localhost:5173', 'http://localhost:5174'].includes(origin)),
-    credentials:true
+const frontendOrigins = (process.env.FRONTEND_URL || "")
+    .split(",")
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
+const corsOptions = {
+    origin: (origin, callback) => callback(
+        null,
+        !origin || ["http://localhost:5173", "http://localhost:5174", ...frontendOrigins].includes(origin)
+    ),
+    credentials: true
 }
 
 app.use(cors(corsOptions));

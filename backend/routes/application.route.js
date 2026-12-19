@@ -10,4 +10,4 @@ router.route("/:id/applicants").get(isAutehnticated, getApplicants);
 router.route("/status/:id/update").post(isAutehnticated , updateStatus);
 
 
-export default router
+export default router   
