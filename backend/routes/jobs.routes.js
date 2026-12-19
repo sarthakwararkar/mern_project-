@@ -5,7 +5,7 @@ import { getAdminJobs, getAllJobs, getJobById, postJob } from "../controllers/jo
 const router= express.Router()
 
 router.route("/post").post(isAutehnticated ,postJob);
-router.route("/get").get(isAutehnticated ,getAllJobs);
+router.route("/get").get(getAllJobs);
 router.route("/getadminjobs").get(isAutehnticated , getAdminJobs);
 router.route("/get/:id").get(isAutehnticated, getJobById);
 
